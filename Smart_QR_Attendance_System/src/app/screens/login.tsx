@@ -15,7 +15,7 @@ export default function LoginScreen () {
 
     function handleLogin() {
         if (studentId === '' || password === ''){
-            setError('Please enter your Student ID and password.');
+            setError('Please enter your ID and password.');
             return;
         }
 
@@ -23,7 +23,7 @@ export default function LoginScreen () {
             setError('');
             router.replace('/screens/dashboard');
     } else {
-        setError('Invalid Student ID and password.');
+        setError('Invalid ID and password.');
     }
 }
 
@@ -34,12 +34,12 @@ return (
         </Text>
 
          <Text style={styles.subtitle}>
-        Student Login
+        Login
       </Text>
 
       <TextInput
         style={styles.input}
-        placeholder="Student ID"
+        placeholder="ID"
         value={studentId}
         onChangeText={setStudentId}
       />

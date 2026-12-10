@@ -1,133 +1,134 @@
-import React from 'react';
 
+import React from 'react';
 import {
   View,
   Text,
-  Pressable,
   StyleSheet,
+  Pressable,
 } from 'react-native';
 
-type Props = {
+import { Palette, Shadow } from '@/constants/palette';
+
+interface Props {
   eventName: string;
-  subjectCode: string;
   date: string;
-  time: string;
-  room: string;
-  status: string;
+  description?: string | null;
   onScan: () => void;
-};
+  onView: () => void;
+  onEdit: () => void;
+  onDelete: () => void;
+}
 
 export default function EventCard({
   eventName,
-  subjectCode,
   date,
-  time,
-  room,
-  status,
+  description,
   onScan,
+  onView,
+  onEdit,
+  onDelete,
 }: Props) {
-
-  const isOpen = status.toLowerCase() === 'open';
-
   return (
     <View style={styles.card}>
+      <Text style={styles.eventName}>{eventName}</Text>
 
-      <View style={styles.header}>
-        <Text style={styles.eventName}>
-          {eventName}
-        </Text>
+      <Text style={styles.date}>{date}</Text>
 
-        <Text style={isOpen ? styles.open : styles.closed}>
-          {status}
+      {!!description && (
+        <Text style={styles.description}>
+          {description}
         </Text>
+      )}
+
+      <View style={styles.row}>
+        <Pressable style={styles.scanButton} onPress={onScan}>
+          <Text style={styles.scanText}>Scan QR</Text>
+        </Pressable>
+
+        <Pressable style={styles.viewButton} onPress={onView}>
+          <Text style={styles.buttonText}>Attendance</Text>
+        </Pressable>
       </View>
 
-      <Text style={styles.details}>
-        Subject: {subjectCode}
-      </Text>
+      <View style={styles.row}>
+        <Pressable style={styles.editButton} onPress={onEdit}>
+          <Text style={styles.buttonText}>Edit</Text>
+        </Pressable>
 
-      <Text style={styles.details}>
-        Date: {date}
-      </Text>
-
-      <Text style={styles.details}>
-        Time: {time}
-      </Text>
-
-      <Text style={styles.details}>
-        Room: {room}
-      </Text>
-
-      <Pressable
-        style={[
-          styles.button,
-          !isOpen && styles.disabledButton,
-        ]}
-        onPress={onScan}
-        disabled={!isOpen}
-      >
-        <Text style={styles.buttonText}>
-          Scan QR Code
-        </Text>
-      </Pressable>
-
+        <Pressable style={styles.deleteButton} onPress={onDelete}>
+          <Text style={styles.deleteText}>Delete</Text>
+        </Pressable>
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: '#ffffff',
+    backgroundColor: '#FFFFFF',
     padding: 16,
     borderRadius: 12,
-    borderWidth: 1,
-    borderColor: '#dddddd',
     marginBottom: 15,
+    ...Shadow,
   },
-
-  header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 10,
-  },
-
   eventName: {
-    fontSize: 17,
+    fontSize: 18,
     fontWeight: 'bold',
-    flex: 1,
+    color: Palette.primary,
   },
-
-  details: {
+  date: {
+    fontSize: 14,
+    color: '#777777',
+    marginTop: 7,
+  },
+  description: {
     fontSize: 14,
     color: '#555555',
-    marginBottom: 5,
+    marginTop: 8,
   },
-
-  open: {
-    color: 'green',
-    fontWeight: 'bold',
+  row: {
+    flexDirection: 'row',
+    gap: 9,
+    marginTop: 13,
   },
-
-  closed: {
-    color: 'red',
-    fontWeight: 'bold',
-  },
-
-  button: {
-    backgroundColor: '#007AFF',
-    padding: 12,
+  scanButton: {
+    flex: 1,
+    backgroundColor: Palette.primary,
+    padding: 11,
     borderRadius: 8,
     alignItems: 'center',
-    marginTop: 12,
   },
-
-  disabledButton: {
-    backgroundColor: '#999999',
-  },
-
-  buttonText: {
-    color: '#ffffff',
+  scanText: {
+    color: '#FFFFFF',
     fontWeight: 'bold',
+  },
+  viewButton: {
+    flex: 1,
+    backgroundColor: '#EEEEF7',
+    padding: 11,
+    borderRadius: 8,
+    alignItems: 'center',
+  },
+  editButton: {
+    flex: 1,
+    backgroundColor: '#E8E8F5',
+    padding: 11,
+    borderRadius: 8,
+    alignItems: 'center',
+  },
+  buttonText: {
+    color: Palette.primary,
+    fontWeight: '600',
+  },
+  deleteButton: {
+    flex: 1,
+    backgroundColor: '#FCE8E8',
+    padding: 11,
+    borderRadius: 8,
+    alignItems: 'center',
+  },
+  deleteText: {
+    color: '#D9534F',
+    fontWeight: '600',
   },
 });

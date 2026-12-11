@@ -1,6 +1,5 @@
 /**
- * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
- * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://reactnativeunistyles.vercel.app), etc.
+ * Navy and gold theme for Smart QR Attendance.
  */
 
 import '@/global.css';
@@ -9,18 +8,18 @@ import { Platform } from 'react-native';
 
 export const Colors = {
   light: {
-    text: '#000000',
-    background: '#ffffff',
-    backgroundElement: '#F0F0F3',
-    backgroundSelected: '#E0E1E6',
-    textSecondary: '#60646C',
+    text: '#0A1128',
+    background: '#F8FAFC',
+    backgroundElement: '#E8ECF5',
+    backgroundSelected: '#D5DBEB',
+    textSecondary: '#475569',
   },
   dark: {
-    text: '#ffffff',
-    background: '#000000',
-    backgroundElement: '#212225',
-    backgroundSelected: '#2E3135',
-    textSecondary: '#B0B4BA',
+    text: '#F8FAFC',
+    background: '#0A1128',
+    backgroundElement: '#111B3D',
+    backgroundSelected: '#1A2750',
+    textSecondary: '#94A3B8',
   },
 } as const;
 
@@ -62,32 +61,33 @@ export const Spacing = {
 } as const;
 
 export const Palette = {
-  navy: '#0F172A',
-  navyLight: '#1E293B',
-  primary: '#10B981',
-  primaryDark: '#059669',
-  bg: '#F1F5F9',
-  card: '#FFFFFF',
-  text: '#0F172A',
-  textMuted: '#64748B',
-  border: '#E2E8F0',
+  navy: '#0A1128',        // main background
+  navyLight: '#111B3D',   // cards / surfaces
+  primary: '#F5B301',     // gold
+  primaryDark: '#C98F00', // pressed gold
+  onPrimary: '#0A1128',   // text on gold buttons
+  bg: '#0A1128',
+  card: '#111B3D',
+  text: '#F8FAFC',
+  textMuted: '#94A3B8',
+  border: '#26346B',
 
-  success: '#15803D',
-  successBg: '#DCFCE7',
-  error: '#B91C1C',
-  errorBg: '#FEE2E2',
-  warning: '#B45309',
-  warningBg: '#FEF3C7',
-  info: '#1D4ED8',
-  infoBg: '#DBEAFE',
+  success: '#34D399',
+  successBg: '#0F3D32',
+  error: '#F87171',
+  errorBg: '#4A1D24',
+  warning: '#FBBF24',
+  warningBg: '#4A3A0F',
+  info: '#60A5FA',
+  infoBg: '#14284F',
 } as const;
 
 export const Shadow = {
-  shadowColor: '#0F172A',
-  shadowOpacity: 0.1,
+  shadowColor: '#000000',
+  shadowOpacity: 0.35,
   shadowRadius: 12,
   shadowOffset: { width: 0, height: 4 },
-  elevation: 4,
+  elevation: 6,
 } as const;
 
 export const BottomTabInset = Platform.select({ ios: 50, android: 80 }) ?? 0;

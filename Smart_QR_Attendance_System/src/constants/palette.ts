@@ -19,11 +19,3 @@ export const Palette = {
   info: '#60A5FA',
   infoBg: '#14284F',
 } as const;
-
-export const Shadow = {
-  shadowColor: '#0F172A',
-  shadowOpacity: 0.1,
-  shadowRadius: 12,
-  shadowOffset: { width: 0, height: 4 },
-  elevation: 4,
-} as const;

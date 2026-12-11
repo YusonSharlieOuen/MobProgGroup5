@@ -5,6 +5,7 @@ import {
   ActivityIndicator,
   Alert,
   FlatList,
+  Platform,
   Pressable,
   RefreshControl,
   SafeAreaView,
@@ -93,63 +94,73 @@ export default function Dashboard() {
       },
     });
   };
-
-  // DELETE EVENT
-  const handleDelete = (
-    eventId: string,
-    eventName: string
-  ) => {
+  // PERFORM DELETE
+  const performDelete = async (eventId: string) => {
     if (deleting !== null) return;
 
+    try {
+      setDeleting(eventId);
+
+      // Delete event from Supabase.
+      await deleteEvent(String(eventId));
+
+      // Remove deleted event from the list.
+      setEvents((previousEvents) =>
+        previousEvents.filter(
+          (event) => String(event.id) !== String(eventId)
+        )
+      );
+
+      if (Platform.OS === 'web') {
+        window.alert('Event deleted successfully.');
+      } else {
+        Alert.alert('Success', 'Event deleted successfully.');
+      }
+    } catch (error: any) {
+      console.error('Delete event error:', error);
+
+      const message =
+        error?.message || 'Unable to delete event. Please try again.';
+
+      if (Platform.OS === 'web') {
+        window.alert(`Delete Failed\n\n${message}`);
+      } else {
+        Alert.alert('Delete Failed', message);
+      }
+
+      await loadEvents();
+    } finally {
+      setDeleting(null);
+    }
+  };
+
+  // DELETE EVENT
+  const handleDelete = (eventId: string, eventName: string) => {
+    if (deleting !== null) return;
+
+    // Web: Alert.alert buttons don't work, so use window.confirm
+    if (Platform.OS === 'web') {
+      const confirmed = window.confirm(
+        `Are you sure you want to delete "${eventName}"?`
+      );
+
+      if (confirmed) {
+        performDelete(eventId);
+      }
+
+      return;
+    }
+
+    // Android / iOS
     Alert.alert(
       'Delete Event',
       `Are you sure you want to delete "${eventName}"?`,
       [
-        {
-          text: 'Cancel',
-          style: 'cancel',
-        },
+        { text: 'Cancel', style: 'cancel' },
         {
           text: 'Delete',
           style: 'destructive',
-
-          onPress: async () => {
-            if (deleting !== null) return;
-
-            try {
-              setDeleting(eventId);
-
-              // Delete event from Supabase.
-              await deleteEvent(String(eventId));
-
-              // Remove deleted event from the list.
-              setEvents((previousEvents) =>
-                previousEvents.filter(
-                  (event) =>
-                    String(event.id) !== String(eventId)
-                )
-              );
-
-              Alert.alert(
-                'Success',
-                'Event deleted successfully.'
-              );
-
-            } catch (error: any) {
-              console.error('Delete event error:', error);
-
-              Alert.alert(
-                'Delete Failed',
-                error?.message ||
-                  'Unable to delete event. Please try again.'
-              );
-
-              await loadEvents();
-
-            } finally {
-              setDeleting(null);
-            }
-          },
+          onPress: () => performDelete(eventId),
         },
       ]
     );

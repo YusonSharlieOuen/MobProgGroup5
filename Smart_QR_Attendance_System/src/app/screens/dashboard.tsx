@@ -345,56 +345,61 @@ export default function Dashboard() {
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: '#F5F6FA',
+    backgroundColor: '#0A1128',
   },
 
   container: {
     flex: 1,
-    paddingHorizontal: 18,
-    paddingTop: 15,
+    paddingHorizontal: 20,
+    paddingTop: 16,
+    width: '100%',
+    maxWidth: 640,
+    alignSelf: 'center',
   },
 
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    backgroundColor: '#FFFFFF',
-    padding: 20,
-    borderRadius: 16,
-    marginBottom: 25,
-    elevation: 2,
+    backgroundColor: '#111B3D',
+    padding: 22,
+    borderRadius: 24,
+    marginBottom: 26,
+    borderWidth: 1,
+    borderColor: '#26346B',
+    elevation: 8,
     shadowColor: '#000000',
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.08,
-    shadowRadius: 5,
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.4,
+    shadowRadius: 16,
   },
 
   welcome: {
     fontSize: 14,
-    color: '#777777',
-    marginBottom: 5,
+    color: '#94A3B8',
+    marginBottom: 6,
   },
 
   headerTitle: {
-    fontSize: 22,
-    fontWeight: 'bold',
-    color: '#3D3B9D',
+    fontSize: 24,
+    fontWeight: '800',
+    color: '#F5B301',
+    letterSpacing: 0.3,
   },
 
   headerSubtitle: {
     fontSize: 12,
-    color: '#777777',
-    marginTop: 5,
+    color: '#94A3B8',
+    marginTop: 6,
   },
 
   headerIcon: {
-    width: 55,
-    height: 55,
-    borderRadius: 15,
-    backgroundColor: '#EEEEF9',
+    width: 58,
+    height: 58,
+    borderRadius: 29,
+    backgroundColor: 'rgba(245, 179, 1, 0.12)',
+    borderWidth: 1.5,
+    borderColor: '#F5B301',
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -408,49 +413,52 @@ const styles = StyleSheet.create({
 
   sectionTitle: {
     fontSize: 20,
-    fontWeight: 'bold',
-    color: '#222222',
+    fontWeight: '800',
+    color: '#F8FAFC',
   },
 
   sectionSubtitle: {
     fontSize: 12,
-    color: '#777777',
+    color: '#94A3B8',
     marginTop: 4,
   },
 
   addButton: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#3D3B9D',
-    paddingVertical: 11,
-    paddingHorizontal: 14,
-    borderRadius: 10,
+    backgroundColor: '#F5B301',
+    paddingVertical: 12,
+    paddingHorizontal: 18,
+    borderRadius: 999,
   },
 
   addButtonText: {
-    color: '#FFFFFF',
+    color: '#0A1128',
     fontSize: 13,
-    fontWeight: 'bold',
-    marginLeft: 4,
+    fontWeight: '800',
+    marginLeft: 6,
+    letterSpacing: 0.3,
   },
 
   listContent: {
-    paddingBottom: 30,
+    paddingBottom: 40,
   },
 
   eventWrapper: {
-    marginBottom: 15,
+    marginBottom: 14,
   },
 
   loadingContainer: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
+    backgroundColor: '#0A1128',
   },
 
   loadingText: {
-    marginTop: 10,
-    color: '#777777',
+    marginTop: 12,
+    color: '#94A3B8',
+    fontSize: 14,
   },
 
   emptyList: {
@@ -461,39 +469,44 @@ const styles = StyleSheet.create({
   emptyContainer: {
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: 25,
-    paddingVertical: 40,
+    paddingHorizontal: 28,
+    paddingVertical: 44,
+    backgroundColor: '#111B3D',
+    borderRadius: 24,
+    borderWidth: 1,
+    borderColor: '#26346B',
+    borderStyle: 'dashed',
   },
 
   emptyTitle: {
     fontSize: 20,
-    fontWeight: 'bold',
-    color: '#333333',
-    marginTop: 15,
+    fontWeight: '800',
+    color: '#F8FAFC',
+    marginTop: 16,
   },
 
   emptySubtitle: {
     fontSize: 13,
-    color: '#777777',
+    color: '#94A3B8',
     textAlign: 'center',
     lineHeight: 20,
     marginTop: 8,
-    marginBottom: 20,
+    marginBottom: 22,
   },
 
   emptyButton: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#3D3B9D',
-    paddingVertical: 12,
-    paddingHorizontal: 20,
-    borderRadius: 10,
+    backgroundColor: '#F5B301',
+    paddingVertical: 13,
+    paddingHorizontal: 24,
+    borderRadius: 999,
   },
 
   emptyButtonText: {
-    color: '#FFFFFF',
-    fontWeight: 'bold',
-    marginLeft: 5,
+    color: '#0A1128',
+    fontWeight: '800',
+    marginLeft: 6,
   },
 
   deletingOverlay: {
@@ -502,15 +515,15 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     bottom: 0,
-    backgroundColor: 'rgba(255,255,255,0.85)',
+    backgroundColor: 'rgba(10, 17, 40, 0.88)',
     justifyContent: 'center',
     alignItems: 'center',
-    borderRadius: 12,
+    borderRadius: 16,
   },
 
   deletingText: {
     marginTop: 8,
-    color: '#3D3B9D',
-    fontWeight: '600',
+    color: '#F5B301',
+    fontWeight: '700',
   },
 });
